@@ -232,12 +232,18 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
 
 /* ---------- Footer ---------- */
 .footer{border-top:1px solid var(--line);background:#0c0704;padding:70px 0 30px}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:50px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:40px;margin-bottom:50px}
 .footer p{color:var(--muted);font-size:.93rem;max-width:340px;margin-top:16px}
 .footer h4{font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin-bottom:18px}
 .footer ul{display:grid;gap:10px}
 .footer ul a,.footer ul li{color:var(--muted);font-size:.93rem;transition:color .2s}
 .footer ul a:hover{color:var(--accent)}
+.footer-fox{width:190px;align-self:end;justify-self:end;margin:-30px 0 -24px;opacity:0;transform:translateY(-340px);transform-origin:50% 100%;pointer-events:none}
+.footer-fox img{width:100%;height:auto;display:block}
+.footer-fox.drop{animation:foxDrop 1.5s cubic-bezier(.3,0,.4,1) forwards}
+@keyframes foxDrop{0%{opacity:0;transform:translateY(-340px) rotate(-10deg)}12%{opacity:1}55%{transform:translateY(0) rotate(3deg) scale(1.06,.9)}68%{transform:translateY(-40px) rotate(-2deg) scale(.97,1.04)}82%{transform:translateY(0) scale(1.03,.96)}92%{transform:translateY(-8px) scale(1)}100%{opacity:1;transform:none}}
+@media (max-width:1024px){.footer-fox{grid-column:1/-1;justify-self:center;width:160px;margin:0}}
+@media (prefers-reduced-motion:reduce){.footer-fox{opacity:1;transform:none}.footer-fox.drop{animation:none}}
 .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 .footer-bottom a{color:var(--accent)}
 
@@ -608,6 +614,7 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
+      <div class="footer-fox" aria-hidden="true"><img src="images/cute-fox.svg" alt="" width="190" height="183"></div>
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> WebCraft. All rights reserved.</span>
@@ -700,6 +707,16 @@ document.querySelectorAll('[data-open-invites]').forEach(el => {
 });
 inviteModal.querySelector('[data-close]').addEventListener('click', () => inviteModal.close());
 inviteModal.addEventListener('click', e => { if (e.target === inviteModal) inviteModal.close(); });
+
+// Footer fox drops in each time the footer scrolls into view
+const footerFox = document.querySelector('.footer-fox');
+if (footerFox) {
+  const foxObserver = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { footerFox.classList.remove('drop'); void footerFox.offsetWidth; footerFox.classList.add('drop'); }
+    else footerFox.classList.remove('drop');
+  }), {threshold: .3});
+  foxObserver.observe(footerFox.closest('footer'));
+}
 </script>
 </body>
 </html>
