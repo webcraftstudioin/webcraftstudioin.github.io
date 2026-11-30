@@ -161,8 +161,29 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
 .case:hover .case-media img{transform:scale(1.03)}
 .case-num{font-family:var(--head);font-size:.85rem;font-weight:700;color:var(--accent);letter-spacing:.1em}
 .case h3{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;margin:10px 0 22px}
-.case-links{display:flex;flex-wrap:wrap;gap:12px}
-.case-links .btn{margin:0}
+.invite-thumb{aspect-ratio:16/11;border-radius:14px;display:grid;place-items:center;cursor:pointer;position:relative;overflow:hidden;background:radial-gradient(circle at 25% 15%,rgba(255,122,0,.38),transparent 55%),radial-gradient(circle at 85% 90%,rgba(255,180,90,.22),transparent 50%),#150c06;transition:transform .6s}
+.case:hover .invite-thumb{transform:scale(1.03)}
+.invite-card{width:min(78%,360px);text-align:center;padding:30px 22px;border-radius:16px;border:1px solid rgba(255,190,120,.45);outline:1px dashed rgba(255,190,120,.3);outline-offset:-10px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));box-shadow:0 24px 50px -20px rgba(255,122,0,.55)}
+.invite-kicker{display:block;font-family:var(--head);letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--accent)}
+.invite-icons{display:flex;justify-content:center;gap:20px;margin:16px 0;font-size:1.9rem;color:#ffb35c}
+.invite-title{display:block;font-family:var(--head);font-weight:800;font-size:clamp(1.1rem,2vw,1.45rem);color:#fff}
+.invite-sub{display:block;margin-top:6px;font-size:.88rem;color:var(--muted)}
+.invite-count{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);font-size:.75rem;font-weight:600}
+.invite-modal{border:1px solid var(--line-strong);border-radius:22px;padding:0;width:min(560px,92vw);max-height:88vh;background:#140d08;color:var(--text);box-shadow:0 40px 80px -20px rgba(0,0,0,.75)}
+.invite-modal::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+.im-body{padding:28px}
+.im-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.im-head h3{font-family:var(--head);font-size:1.4rem;font-weight:800;margin:0}
+.im-close{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--text);cursor:pointer;font-size:1.1rem;display:grid;place-items:center}
+.im-close:hover{border-color:var(--accent);color:var(--accent)}
+.im-group+.im-group{margin-top:26px}
+.im-group h4{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-family:var(--head);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.im-list{display:flex;flex-direction:column;gap:10px}
+.im-item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);transition:border-color .25s,transform .25s}
+.im-item:hover{border-color:var(--accent);transform:translateY(-2px)}
+.im-item b{display:block;font-weight:700}
+.im-item small{display:block;margin-top:2px;font-size:.82rem;color:var(--muted)}
+.im-item i{color:var(--accent)}
 .case-tag{display:inline-block;font-size:.75rem;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent-2);margin-left:10px;vertical-align:middle;letter-spacing:.04em}
 .psr{display:flex;flex-direction:column;gap:16px;margin-bottom:28px}
 .psr div{padding-left:18px;border-left:2px solid var(--line-strong)}
@@ -428,7 +449,15 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
 
       <!-- 02 -->
       <article class="case reverse reveal">
-        <div class="case-media"><div class="frame"><img src="images/invitation.png" alt="Digital wedding invitation website preview" loading="lazy"></div></div>
+        <div class="case-media"><div class="frame"><div class="invite-thumb" data-open-invites role="button" tabindex="0" aria-label="View invitation projects">
+            <div class="invite-card">
+              <span class="invite-kicker">You're Invited</span>
+              <div class="invite-icons"><i class="fas fa-ring"></i><i class="fas fa-house-chimney"></i></div>
+              <strong class="invite-title">Weddings &amp; Housewarmings</strong>
+              <span class="invite-sub">Digital invitation websites</span>
+              <span class="invite-count">3 live projects</span>
+            </div>
+          </div></div></div>
         <div>
           <span class="case-num">02 <span class="case-tag">Invitation</span></span>
           <h3>Digital Invitation Website</h3>
@@ -437,11 +466,7 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
             <div><b>Solution</b><p>Created interactive invitation websites with event details, venue maps and easy sharing.</p></div>
             <div><b>Result</b><p>Easy sharing and a unique experience for guests.</p></div>
           </div>
-          <div class="case-links">
-            <a href="https://webcraftstudioin.github.io/Venkatesh-Kavya-Wedding-Invitation/" target="_blank" rel="noopener" class="btn btn-primary">Venkatesh &amp; Kavya Wedding <i class="fas fa-arrow-up-right-from-square"></i></a>
-            <a href="https://shashankabcbuilds.in/rachana-weds-mohan/?v=2" target="_blank" rel="noopener" class="btn btn-primary">Rachana weds Mohan <i class="fas fa-arrow-up-right-from-square"></i></a>
-            <a href="https://shashankabcbuilds.in/housewarming-Usha-Chethan/?v=3" target="_blank" rel="noopener" class="btn btn-primary">Usha &amp; Chethan Housewarming <i class="fas fa-arrow-up-right-from-square"></i></a>
-          </div>
+          <button type="button" class="btn btn-primary" data-open-invites>View Project <i class="fas fa-arrow-up-right-from-square"></i></button>
         </div>
       </article>
 
@@ -597,6 +622,28 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
   <img src="images/whatsapp.svg" alt="">
 </a>
 
+<dialog id="inviteModal" class="invite-modal" aria-labelledby="inviteModalTitle">
+  <div class="im-body">
+    <div class="im-head">
+      <h3 id="inviteModalTitle">Digital Invitation Projects</h3>
+      <button type="button" class="im-close" data-close aria-label="Close"><i class="fas fa-xmark"></i></button>
+    </div>
+    <section class="im-group">
+      <h4><i class="fas fa-ring"></i> Wedding Invitations</h4>
+      <div class="im-list">
+        <a class="im-item" href="https://webcraftstudioin.github.io/Venkatesh-Kavya-Wedding-Invitation/" target="_blank" rel="noopener"><span><b>Venkatesh &amp; Kavya</b><small>Wedding invitation website</small></span><i class="fas fa-arrow-up-right-from-square"></i></a>
+        <a class="im-item" href="https://shashankabcbuilds.in/rachana-weds-mohan/?v=2" target="_blank" rel="noopener"><span><b>Rachana weds Mohan</b><small>Wedding invitation website</small></span><i class="fas fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </section>
+    <section class="im-group">
+      <h4><i class="fas fa-house-chimney"></i> Housewarming Invitations</h4>
+      <div class="im-list">
+        <a class="im-item" href="https://shashankabcbuilds.in/housewarming-Usha-Chethan/?v=3" target="_blank" rel="noopener"><span><b>Usha &amp; Chethan</b><small>Housewarming invitation website</small></span><i class="fas fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </section>
+  </div>
+</dialog>
+
 <script>
 // Year
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -643,6 +690,15 @@ document.getElementById('contactForm').addEventListener('submit', e => {
   const text = `Hi Shashanka, I saw your WebCraft portfolio.\n\nName: ${name}\nService: ${service}\nMessage: ${message}\n\nPlease share details and pricing.`;
   window.open('https://wa.me/919916118623?text=' + encodeURIComponent(text), '_blank');
 });
+
+// Invitation projects popup
+const inviteModal = document.getElementById('inviteModal');
+document.querySelectorAll('[data-open-invites]').forEach(el => {
+  el.addEventListener('click', () => inviteModal.showModal());
+  el.addEventListener('keydown', e => { if (el.tagName !== 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); inviteModal.showModal(); } });
+});
+inviteModal.querySelector('[data-close]').addEventListener('click', () => inviteModal.close());
+inviteModal.addEventListener('click', e => { if (e.target === inviteModal) inviteModal.close(); });
 </script>
 </body>
 </html>
