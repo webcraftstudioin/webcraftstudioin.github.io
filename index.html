@@ -238,12 +238,18 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
 .footer ul{display:grid;gap:10px}
 .footer ul a,.footer ul li{color:var(--muted);font-size:.93rem;transition:color .2s}
 .footer ul a:hover{color:var(--accent)}
-.footer-fox{width:190px;align-self:end;justify-self:end;margin:-30px 0 -24px;opacity:0;transform:translateY(-340px);transform-origin:50% 100%;pointer-events:none}
+.footer-fox{position:relative;z-index:5;width:190px;align-self:end;justify-self:end;margin:-30px 0 -24px;opacity:0;transform:translateY(-90vh);transform-origin:50% 100%;pointer-events:none}
 .footer-fox img{width:100%;height:auto;display:block}
-.footer-fox.drop{animation:foxDrop 1.5s cubic-bezier(.3,0,.4,1) forwards}
-@keyframes foxDrop{0%{opacity:0;transform:translateY(-340px) rotate(-10deg)}12%{opacity:1}55%{transform:translateY(0) rotate(3deg) scale(1.06,.9)}68%{transform:translateY(-40px) rotate(-2deg) scale(.97,1.04)}82%{transform:translateY(0) scale(1.03,.96)}92%{transform:translateY(-8px) scale(1)}100%{opacity:1;transform:none}}
+.footer-fox.drop{animation:foxDrop 1.8s cubic-bezier(.45,0,.6,1) forwards}
+@keyframes foxDrop{0%{opacity:0;transform:translateY(-90vh) rotate(-14deg)}6%{opacity:1}50%{transform:translateY(0) rotate(3deg) scale(1.08,.88)}64%{transform:translateY(-46px) rotate(-2deg) scale(.96,1.05)}80%{transform:translateY(0) scale(1.04,.95)}90%{transform:translateY(-10px) scale(1)}100%{opacity:1;transform:none}}
+.fox-bubble{position:absolute;bottom:80%;right:62%;padding:9px 15px;border-radius:18px;background:#fff;color:#2a160a;font-weight:700;font-size:.88rem;line-height:1.25;white-space:nowrap;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);opacity:0;transform:scale(.3);transform-origin:100% 100%}
+.fox-bubble::after{content:"";position:absolute;right:10px;bottom:-9px;border:10px solid transparent;border-bottom:0;border-top-color:#fff;transform:skewX(-25deg)}
+.footer-fox.drop .fox-bubble{animation:bubblePop .45s 1.5s cubic-bezier(.3,1.7,.5,1) forwards,bubbleFloat 3s 2s ease-in-out infinite}
+@keyframes bubblePop{to{opacity:1;transform:scale(1)}}
+@keyframes bubbleFloat{0%,100%{opacity:1;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
 @media (max-width:1024px){.footer-fox{grid-column:1/-1;justify-self:center;width:160px;margin:0}}
-@media (prefers-reduced-motion:reduce){.footer-fox{opacity:1;transform:none}.footer-fox.drop{animation:none}}
+@media (max-width:420px){.fox-bubble{font-size:.8rem;right:55%}}
+@media (prefers-reduced-motion:reduce){.footer-fox{opacity:1;transform:none}.footer-fox.drop{animation:none}.fox-bubble{opacity:1;transform:none}.footer-fox.drop .fox-bubble{animation:none}}
 .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:26px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 .footer-bottom a{color:var(--accent)}
 
@@ -614,7 +620,7 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
-      <div class="footer-fox" aria-hidden="true"><img src="images/cute-fox.svg" alt="" width="190" height="183"></div>
+      <div class="footer-fox" aria-hidden="true"><span class="fox-bubble">Thanks for scrolling!</span><img src="images/cute-fox.svg" alt="" width="190" height="183"></div>
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> WebCraft. All rights reserved.</span>
@@ -708,14 +714,40 @@ document.querySelectorAll('[data-open-invites]').forEach(el => {
 inviteModal.querySelector('[data-close]').addEventListener('click', () => inviteModal.close());
 inviteModal.addEventListener('click', e => { if (e.target === inviteModal) inviteModal.close(); });
 
-// Footer fox drops in each time the footer scrolls into view
+// Footer fox: falls from the top when the visitor reaches the very bottom, boings, and speaks
 const footerFox = document.querySelector('.footer-fox');
 if (footerFox) {
+  const bubble = footerFox.querySelector('.fox-bubble');
+  const foxMsgs = ['Thanks for scrolling!', "Let's build something together!", 'Say hi on WhatsApp!'];
+  let foxMsgIdx = 0, foxTimers = [], foxAudio = null;
+  // browsers only allow sound after the visitor has clicked, tapped or pressed a key on the page
+  const unlockFoxAudio = () => {
+    try { foxAudio = foxAudio || new (window.AudioContext || window.webkitAudioContext)(); foxAudio.resume(); } catch (err) {}
+  };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, unlockFoxAudio, {passive: true}));
+  const boing = (vol, f0) => {
+    if (!foxAudio || foxAudio.state !== 'running') return;
+    const t = foxAudio.currentTime, o = foxAudio.createOscillator(), g = foxAudio.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(f0 * 2.6, t + .12);
+    o.frequency.exponentialRampToValueAtTime(f0 * 1.3, t + .32);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, t + .38);
+    o.connect(g); g.connect(foxAudio.destination);
+    o.start(t); o.stop(t + .4);
+  };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const foxObserver = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting) { footerFox.classList.remove('drop'); void footerFox.offsetWidth; footerFox.classList.add('drop'); }
-    else footerFox.classList.remove('drop');
-  }), {threshold: .3});
-  foxObserver.observe(footerFox.closest('footer'));
+    foxTimers.forEach(clearTimeout); foxTimers = [];
+    if (e.isIntersecting) {
+      bubble.textContent = foxMsgs[foxMsgIdx++ % foxMsgs.length];
+      footerFox.classList.remove('drop'); void footerFox.offsetWidth; footerFox.classList.add('drop');
+      if (!reduced) foxTimers.push(setTimeout(() => boing(.28, 200), 900), setTimeout(() => boing(.12, 280), 1440));
+    } else footerFox.classList.remove('drop');
+  }), {threshold: .9});
+  foxObserver.observe(document.querySelector('.footer-bottom') || footerFox.closest('footer'));
 }
 </script>
 </body>
