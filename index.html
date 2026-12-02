@@ -56,12 +56,19 @@ p{margin:0}
 /* loader */
 .loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
 .loader.done{opacity:0;visibility:hidden}
-.ld{display:grid;justify-items:center;gap:14px}
-.ld .f{position:relative;width:120px;height:116px}
+.ld{display:grid;justify-items:center;gap:22px}
+.ldr{position:relative;width:240px;height:240px;display:grid;place-items:center}
+.ldr .wave{position:absolute;left:50%;top:50%;width:184px;height:184px;margin:-92px;border-radius:50%;border:2px solid var(--ac);opacity:0;animation:ldwave 2.4s ease-out infinite}
+.ldr .wave:nth-child(2){animation-delay:.8s}.ldr .wave:nth-child(3){animation-delay:1.6s}
+@keyframes ldwave{0%{transform:scale(.9);opacity:.55}100%{transform:scale(1.55);opacity:0}}
+.ldr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ld .f{position:relative;width:112px;height:108px}
 .ld .f img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.ld .f img:first-child{filter:brightness(0) invert(.12)}
-.ld .f img:last-child{clip-path:inset(var(--cut,100%) 0 0 0);transition:clip-path .3s}
-.ld b{font:700 14px "Plus Jakarta Sans";letter-spacing:.04em;color:var(--mu)}
+.ld .f img:first-child{filter:brightness(0) invert(.14)}
+.ld .f img:last-child{clip-path:inset(var(--cut,100%) 0 0 0)}
+.ld b{font:800 20px "Plus Jakarta Sans";letter-spacing:.02em;color:var(--tx)}
+.ldw{display:flex;gap:10px;align-items:center;margin-top:-14px;font:600 13px Inter;color:#6f625a}
+.ldw span{transition:color .35s}.ldw span.on{color:var(--ac2)}.ldw i{width:4px;height:4px;border-radius:50%;background:#ffffff26}
 
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:14px max(4vw,16px);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
@@ -502,7 +509,7 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="loader" id="loader" aria-hidden="true"><div class="ld"><div class="f"><img data-a="fox" alt=""><img data-a="fox" alt=""></div><b id="ldp">0%</b></div></div>
+<div class="loader" id="loader" aria-hidden="true"><div class="ld"><div class="ldr"><div class="wave"></div><div class="wave"></div><div class="wave"></div><svg viewBox="0 0 240 240"><defs><linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa24d"/><stop offset="1" stop-color="#ff7a00"/></linearGradient></defs><circle cx="120" cy="120" r="92" fill="none" stroke="#ffffff14" stroke-width="6"/><circle id="ldarc" cx="120" cy="120" r="92" fill="none" stroke="url(#ldg)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 120 120)" stroke-dasharray="578.05" stroke-dashoffset="578.05"/><circle id="ldhead" cx="120" cy="28" r="7" fill="#fff" stroke="#ff7a00" stroke-width="4"/></svg><div class="f"><img data-a="fox" alt=""><img data-a="fox" alt=""></div></div><b id="ldp">0%</b><div class="ldw" id="ldw"><span>Plan</span><i></i><span>Design</span><i></i><span>Develop</span></div></div></div>
 
 <header class="nav" id="nav">
  <a class="logo" href="#top"><img data-a="fox" alt="">SHASHANKABCBUILDS</a>
@@ -789,8 +796,11 @@ $('#form').addEventListener('submit',e=>e.preventDefault());
 
 // ---------- loader ----------
 const loader=$('#loader'),ldp=$('#ldp'),ldf=$('.ld .f img:last-child');let prog=0,target=60;
-const setP=v=>{prog=v;ldp.textContent=Math.round(v)+'%';ldf.style.setProperty('--cut',(100-v)+'%')};
-const tick=()=>{if(prog<target){setP(Math.min(target,prog+3));}if(prog>=100){loader.classList.add('done');return}requestAnimationFrame(tick)};
+const ldarc=$('#ldarc'),ldhead=$('#ldhead'),ldws=[...$('#ldw').querySelectorAll('span')];
+const setP=v=>{prog=v;ldp.textContent=Math.round(v)+'%';ldf.style.setProperty('--cut',(100-v)+'%');ldarc.style.strokeDashoffset=(578.05*(1-v/100)).toFixed(1);
+ const a=(v/100*360-90)*Math.PI/180;ldhead.setAttribute('cx',(120+92*Math.cos(a)).toFixed(1));ldhead.setAttribute('cy',(120+92*Math.sin(a)).toFixed(1));
+ ldws.forEach((w,k)=>w.classList.toggle('on',v>=k*33.3+1))};
+const tick=()=>{if(prog<target){setP(Math.min(target,prog+1.5));}if(prog>=100){setTimeout(()=>loader.classList.add('done'),350);return}requestAnimationFrame(tick)};
 if(reduce){loader.classList.add('done')}else{tick()}
 const finish=()=>{target=100};
 setTimeout(finish,2600);
