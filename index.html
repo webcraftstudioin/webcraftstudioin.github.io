@@ -461,50 +461,25 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
 @media(min-width:861px) and (max-height:860px){.ivs-pin{padding-top:72px;padding-bottom:20px}.ivs-copy{gap:10px}.ivs-copy h2{font-size:clamp(26px,2.9vw,38px)}.ivs-how{display:none}.ivs-tabs button{min-height:36px}.bphone{height:min(70svh,600px)}}
 .me-link{color:var(--ac2);font-weight:700;text-decoration:none;border-bottom:1px solid #ff7a0066;padding-bottom:1px}.me-link:hover{color:var(--tx);border-color:var(--tx)}
 
-/* pinned process: one step at a time */
-.proc{position:relative;height:calc(var(--n)*32vh + 100vh)}
-.snaps{position:absolute;inset:0;pointer-events:none}
-.snaps i{position:absolute;left:0;width:1px;height:1px}
-.proc-pin{position:sticky;top:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:28px;padding:96px max(5vw,18px) 36px;max-width:1200px;margin:auto}
-.proc-head{text-align:center;display:grid;justify-items:center;gap:6px}
-.proc-head .kick{margin-bottom:4px}
-.proc-hint{color:var(--mu);font-size:14px}
-.proc-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:0}
-.proc .tl{gap:12px;max-width:none;margin:0}
-.proc .stp{grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;cursor:pointer}
-.proc .stp .dot{width:52px;height:52px;border-radius:16px;font-size:16px}
-.proc .stp .glassp{padding:12px 18px}
-.proc .stp h3{font-size:18px;margin:0}
-.proc .stp p{display:none}
-.proc .tl::before,.proc .tl .fill{left:25px;top:26px;bottom:26px}
-.proc .tl .fill{bottom:auto}
-.pcard{position:relative;padding:clamp(26px,4vw,48px);min-height:300px;display:grid;align-content:center;gap:10px;overflow:hidden;border-color:#ff7a0055;background:radial-gradient(90% 80% at 100% 0%,#ff7a0024,#0000 60%),linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015))}
-.pbig{position:absolute;right:18px;top:-24px;font:800 clamp(120px,15vw,200px)/1 "Plus Jakarta Sans";color:#ff7a0016;letter-spacing:-.06em;pointer-events:none}
-.pof{font:700 13px Inter;color:var(--ac2)}
-.pcard h3{font-size:clamp(30px,3.6vw,46px)}
-.pcard p{color:var(--mu);font-size:17px;max-width:30em}
-.pcard .swap{animation:pin .3s cubic-bezier(.2,.8,.2,1)}
-@keyframes pin{from{opacity:0;transform:translateY(18px)}}
-.pdots{display:flex;gap:6px;margin-top:10px}
-.pdots i{width:22px;height:4px;border-radius:4px;background:var(--line2);transition:background .2s,width .2s}
-.pdots i.on{width:40px;background:linear-gradient(90deg,var(--ac),var(--ac2))}.pdots i.done{background:#ff7a0077}
-@media(max-width:860px){
- .proc{height:calc(var(--n)*30vh + 100vh)}
- .proc-pin{padding:78px 16px 20px;gap:16px;align-content:center;grid-template-rows:auto auto}
- .proc-head h2{font-size:clamp(28px,8vw,40px)}
- .proc-hint{font-size:13px}
- .proc-body{grid-template-columns:1fr;gap:14px}
- .proc .tl{display:flex;justify-content:space-between;gap:6px}
- .proc .tl::before,.proc .tl .fill{display:none}
- .proc .stp{display:block}
- .proc .stp .glassp{display:none}
- .proc .stp .dot{width:44px;height:44px;border-radius:14px;font-size:14px}
- .tl.live .stp{filter:none;opacity:.45}
- .pcard{min-height:230px;padding:24px}
- .pcard p{font-size:15px}
- html.snap{scroll-snap-type:y proximity}
- .snaps i{scroll-snap-align:start;scroll-snap-stop:always}
-}
+/* flat, fitted project previews */
+.stage3{perspective:none;padding:clamp(14px,3vw,28px)}
+.mock,.pj:hover .mock{transform:none!important}
+.pj .mock{transition:transform .4s ease}
+.pj:hover .mock.pic,.pj:hover .mock.br{transform:scale(1.02)!important}
+.br{width:100%;max-width:560px}
+.mock.pic{width:100%;height:100%;display:grid;place-items:center}
+.mock.pic img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:14px;box-shadow:0 30px 50px -26px #000d}
+.trio{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,18px);width:100%;height:100%}
+.trio .dev,.trio .c,.trio .l,.trio .r{position:relative;transform:none;filter:none;width:clamp(78px,25%,150px)}
+.pj:hover .trio .l,.pj:hover .trio .r{transform:none;filter:none}
+.trio .dev:nth-child(2){width:clamp(90px,29%,172px)}
+.trio{align-items:center}
+.aiv{width:100%;max-width:560px}
+@media(max-width:600px){.stage3{aspect-ratio:auto;min-height:0;padding:14px}.mock.pic img{max-height:300px}.trio .dev{width:29%}.trio .dev:nth-child(2){width:33%}.trio .dev::before{top:8px;height:9px}.trio .dev{padding:4px;border-radius:18px}.trio .dev img{border-radius:14px}}
+/* hero headline: one phrase per line */
+.hero h1 .ln{display:block}
+.hero h1 .ln em{display:inline-block}
+@media(min-width:861px){.hero h1{font-size:clamp(40px,4.4vw,64px)}.htxt{max-width:720px}.hero h1 .ln em{white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -528,7 +503,7 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
  <div class="htxt">
   <span class="avail"><i></i>Available for Projects</span>
   <p class="hi">Hi, I'm Shashanka.</p>
-  <h1>I Design. I Develop. I Create <em>Digital Experiences.</em></h1>
+  <h1><span class="ln">I Design.</span><span class="ln">I Develop.</span><span class="ln">I Create <em>Digital Experiences.</em></span></h1>
   <p class="lead">Web designer, UI/UX designer and developer. I build modern websites, interactive digital invitations and AI-assisted creative work that help brands and families shine online.</p>
   <div class="row"><a class="btn solid" href="#work">Explore My Work →</a><a class="btn" href="#contact">Let's Work Together</a></div>
   <div class="soc"><span>Find me on</span><a href="https://www.behance.net/shashankurs" target="_blank" rel="noopener"><b>Bē</b>Behance</a><a href="https://www.linkedin.com/in/shashanka-b-c-04702028b/" target="_blank" rel="noopener"><b>in</b>LinkedIn</a><a href="https://www.instagram.com/webcraftstudio.in" target="_blank" rel="noopener"><b>IG</b>Instagram</a></div>
@@ -609,14 +584,10 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
  </div>
 </section>
 
-<section class="proc" id="process" style="--n:6">
- <div class="snaps" aria-hidden="true"></div>
- <div class="proc-pin">
-  <div class="proc-head"><span class="kick">How I work</span><h2>From idea to <em>launch</em></h2><p class="proc-hint">Each step lights up as you scroll.</p></div>
-  <div class="proc-body">
-   <div class="tl" id="tl"><div class="fill"></div></div>
-   <div class="pcard glassp" id="pcard" aria-live="polite"><span class="pbig" id="pbig">01</span><span class="pof" id="pof">Step 1 of 6</span><h3 id="pt">Discover</h3><p id="pd"></p><div class="pdots" id="pdots"></div></div>
-  </div>
+<section class="band" id="process">
+ <div class="wrap">
+  <div class="head reveal" style="justify-content:center;text-align:center"><div><span class="kick">How I work</span><h2>From idea to <em>launch</em></h2></div></div>
+  <div class="tl" id="tl"><div class="fill"></div></div>
  </div>
 </section>
 
@@ -628,7 +599,6 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
    <h2>Have an Idea? <em>Let's Build Something Amazing.</em></h2>
    <p class="lead" style="margin-top:18px">Tell me about your project and I'll reply with pricing and a timeline.</p>
    <div class="links">
-    <a href="https://wa.me/919916118623" target="_blank" rel="noopener">WhatsApp <span>+91 99161 18623</span></a>
     <a href="mailto:shashankabcbuilds.in@gmail.com">Email <span>shashankabcbuilds.in@gmail.com</span></a>
     <a href="https://www.instagram.com/webcraftstudio.in" target="_blank" rel="noopener">Instagram <span>@webcraftstudio.in</span></a>
     <a href="https://www.linkedin.com/in/shashanka-b-c-04702028b/" target="_blank" rel="noopener">LinkedIn <span>Shashanka B C</span></a>
@@ -636,7 +606,7 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
    </div>
   </div>
   <form class="glassp reveal" id="form">
-   <label for="fn">Your name<input id="fn" autocomplete="name" placeholder="e.g. Priya"></label>
+   <label for="fn">Your name<input id="fn" autocomplete="name" placeholder="Enter your name"></label>
    <label for="fs">Service<select id="fs"><option>Website Design &amp; Development</option><option>UI/UX Design</option><option>Digital Invitation Website</option><option>AI Creative Solutions</option></select></label>
    <div class="frow"><label for="fw">When do you need it?<select id="fw"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>I'm flexible</option></select></label><label for="fb">Budget (optional)<select id="fb"><option value="">Prefer to discuss</option><option>Under ₹5,000</option><option>₹5,000 – ₹15,000</option><option>₹15,000 – ₹30,000</option><option>Above ₹30,000</option></select></label></div>
    <label for="fd">Project description<textarea id="fd" placeholder="e.g. A website for my bakery with a menu, photo gallery and WhatsApp orders."></textarea></label>
@@ -664,7 +634,6 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
  </div></div>
 </section>
 
-<a class="float" href="https://wa.me/919916118623" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><use href="#wai"/></svg></a>
 <svg width="0" height="0" style="position:absolute"><symbol id="wai" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3Z"/></symbol></svg>
 
 <script>
@@ -708,10 +677,10 @@ const phone=(a,c='')=>`<div class="dev ${c}"><img src="${A[a]}" alt=""></div>`;
 $('#igrid').innerHTML=INV.map(v=>`<a class="ic" href="${v.u}" target="_blank" rel="noopener">${phone(v.a)}<b>${esc(v.n)}</b><small>${v.t}</small><span>View invitation ↗</span></a>`).join('');
 $('#skg').innerHTML=SK.map(g=>`<div class="glassp reveal"><h3>${g[0]}</h3><p>${g[1]}</p><div class="tiles">${g[2].map(s=>`<div class="tile" style="--c:${s[2]};--ct:${s[3]||'#fff'}"><i>${esc(s[1])}</i>${esc(s[0])}</div>`).join('')}</div></div>`).join('');
 const AIUI=`<div class="mock aiv"><canvas class="aic"></canvas><div class="aibar"><i></i><i></i><i></i><span>AI Video Studio</span></div><div class="aichips"><span>✓ Script</span><span>✓ AI voiceover</span><span class="rend">Rendering scene <b class="sc-n">3</b> / 8</span></div><div class="aitl"><div class="thumbs">${Array.from({length:8},(_,i)=>`<i style="--h:${(i*37)%360}"></i>`).join('')}</div><div class="ph-head"></div><div class="aiwave">${Array.from({length:36},(_,i)=>`<b style="height:${20+Math.round(70*Math.abs(Math.sin(i*1.3)*Math.cos(i*.4)))}%"></b>`).join('')}</div></div></div>`;
-const mockHTML=p=>p.mock==='trio'?`<div class="mock trio" style="--ry:10deg">${phone(p.a[0],'l')}${phone(p.a[1],'c')}${phone(p.a[2],'r')}<span class="chip c1">Venue map</span><span class="chip c2">WhatsApp share</span><span class="chip c3">Countdown</span></div>`:p.mock==='ai'?AIUI:p.mock==='br'?`<div class="mock br"><img src="${A[p.a]}" alt="${esc(p.t)} preview"></div>`:`<div class="mock" style="width:84%"><img src="${A[p.a]}" alt="${esc(p.t)} preview" style="border-radius:14px;box-shadow:0 40px 60px -26px #000d;max-height:340px;margin:auto;width:auto"></div>`;
+const mockHTML=p=>p.mock==='trio'?`<div class="mock trio">${p.a.map(a=>phone(a)).join('')}</div>`:p.mock==='ai'?AIUI:p.mock==='br'?`<div class="mock br"><img src="${A[p.a]}" alt="${esc(p.t)} preview"></div>`:`<div class="mock pic"><img src="${A[p.a]}" alt="${esc(p.t)} preview"></div>`;
 const ext=u=>u[0]!=='#';
 $('#proj').innerHTML=PROJ.map((p,i)=>`<article class="pj reveal"><div class="stage3">${mockHTML(p)}</div><div class="meta"><span class="num">0${i+1}</span><span class="cat">${p.cat}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="row"><a class="btn solid" href="${p.u}" ${ext(p.u)?'target="_blank" rel="noopener"':''}>${p.ul} ↗</a><button class="btn" data-cs="${i}">Case study</button></div></div></article>`).join('');
-$('#tl').insertAdjacentHTML('beforeend',STEPS.map((s,i)=>`<div class="stp" data-st="${i}" role="button" tabindex="0"><div class="dot">0${i+1}</div><div class="glassp"><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join(''));
+$('#tl').insertAdjacentHTML('beforeend',STEPS.map((s,i)=>`<div class="stp"><div class="dot">0${i+1}</div><div class="glassp"><h3>${s[0]}</h3><p>${s[1]}</p></div></div>`).join(''));
 $('#wave').innerHTML=Array.from({length:7},(_,i)=>`<b style="--i:${i};height:${30+((i*37)%60)}px"></b>`).join('')+'<span class="pl"></span>'+Array.from({length:7},(_,i)=>`<b style="--i:${i+7};height:${30+((i*53)%60)}px"></b>`).join('');
 
 // ---------- modal ----------
@@ -738,22 +707,15 @@ navl.addEventListener('click',e=>{if(e.target.tagName==='A'){navl.classList.remo
 // ---------- reveal + process line ----------
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15});
 $$('.reveal,.stp').forEach(el=>io.observe(el));
-const tl=$('#tl'),stps=[...tl.querySelectorAll('.stp')],proc=$('#process');
-// pinned process: the shown step moves one step at a time, so a fast scroll can't skip any
-const snaps=$('.snaps');snaps.innerHTML=STEPS.map(()=>'<i></i>').join('');const snapEls=[...snaps.children];
-const placeSnaps=()=>{const span=proc.offsetHeight-innerHeight;snapEls.forEach((e,k)=>e.style.top=(span*(k+.5)/STEPS.length)+'px')};placeSnaps();addEventListener('resize',placeSnaps);
-
-$('#pdots').innerHTML=STEPS.map(()=>'<i></i>').join('');const pdots=[...$('#pdots').children];
+const tl=$('#tl'),stps=[...tl.querySelectorAll('.stp')];
+// focus moves one step at a time, so a fast scroll never skips a step
 let pTarget=0,pShown=-1,pTimer=null;
-function renderStep(k){pShown=k;const st=STEPS[k];$('#pbig').textContent='0'+(k+1);$('#pof').textContent=`Step ${k+1} of ${STEPS.length}`;$('#pt').textContent=st[0];$('#pd').textContent=st[1];
- const c=$('#pcard');[$('#pt'),$('#pd'),$('#pof')].forEach(e=>{e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')});
- stps.forEach((s2,j)=>{s2.classList.toggle('act',j===k);s2.classList.toggle('done',j<k)});pdots.forEach((d,j)=>{d.classList.toggle('on',j===k);d.classList.toggle('done',j<k)});
- tl.style.setProperty('--h',(k/(STEPS.length-1)*100).toFixed(1)+'%')}
-function stepToward(){if(pShown===pTarget){pTimer=null;return}renderStep(pShown+(pTarget>pShown?1:-1));pTimer=setTimeout(stepToward,reduce?0:170)}
-function procScroll(){const r=proc.getBoundingClientRect(),span=proc.offsetHeight-innerHeight;const pr=Math.min(.9999,Math.max(0,-r.top/span));
- tl.classList.toggle('live',!reduce&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5);
- pTarget=Math.floor(pr*STEPS.length);if(pShown<0){renderStep(pTarget);return}if(!pTimer)stepToward()}
-stps.forEach((s2,k)=>{const go=()=>{const span=proc.offsetHeight-innerHeight;scrollTo({top:proc.offsetTop+span*(k+.5)/STEPS.length,behavior:reduce?'auto':'smooth'})};s2.addEventListener('click',go);s2.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+function renderStep(k){pShown=k;stps.forEach((s2,j)=>{s2.classList.toggle('act',j===k);s2.classList.toggle('done',j<k)})}
+function stepToward(){if(pShown===pTarget){pTimer=null;return}renderStep(pShown+(pTarget>pShown?1:-1));pTimer=setTimeout(stepToward,reduce?0:120)}
+function procScroll(){const r=tl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.6-r.top)/r.height));tl.style.setProperty('--h',(p*100).toFixed(1)+'%');
+ tl.classList.toggle('live',!reduce&&r.top<innerHeight*.75&&r.bottom>innerHeight*.25);
+ let best=0,bd=1e9;stps.forEach((s2,k)=>{const q=s2.getBoundingClientRect();const d=Math.abs(q.top+q.height/2-innerHeight*.5);if(d<bd){bd=d;best=k}});
+ pTarget=best;if(pShown<0){renderStep(best);return}if(!pTimer)stepToward()}
 // invitation showcase
 const ivs=$('#showcase'),bscr=$('#bscr'),bph=$('#bphone'),ivsTxt=$('#ivsTxt');
 bscr.insertAdjacentHTML('afterbegin',INV.map((v,i)=>`<img src="${A[v.a]}" alt="${esc(v.n)} invitation"${i?'':' class="on"'}>`).join(''));
