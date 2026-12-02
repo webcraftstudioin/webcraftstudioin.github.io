@@ -930,7 +930,7 @@ function initGL(){
 
  let frame={x:0,y:0,z:12.6,k:1};
  const resize=()=>{const w=cv.clientWidth,h=cv.clientHeight,a=w/h;R.setSize(w,h,false);C.aspect=a;C.updateProjectionMatrix();
-  if(a>=1.15){frame={x:Math.min(2.3,1.15*a),y:-.1,z:13,k:1}}else{frame={x:0,y:-.2,z:11.4,k:.66,m:1}}
+  if(a>=1.15){frame={x:Math.min(2.3,1.15*a),y:-.1,z:13,k:1}}else{frame={x:0,y:-.45,z:11.4,k:.84,m:1}}
   R.setPixelRatio(Math.min(devicePixelRatio,a<1?1.5:1.75))};
  new ResizeObserver(resize).observe(cv);resize();
  let mx=0,my=0,tx=0,ty=0,vis=true;
@@ -952,7 +952,7 @@ function initGL(){
   if(t>nextBlink){blinkUntil=t+.13;if(!dbl&&Math.random()<.3){dbl=true;nextBlink=t+.32}else{dbl=false;nextBlink=t+2.2+Math.random()*2.8}}
   headFront.material.map=t<blinkUntil?texF.headc:texF.head;
   // orbit
-  const RX=frame.m?2.45:2.95,RZ=frame.m?1.5:1.8;C.getWorldPosition(camW);
+  const RX=frame.m?2.05:2.95,RZ=frame.m?1.3:1.8;C.getWorldPosition(camW);
   ORB.forEach(it=>{const a=it.a+t*.26+s*1.2;const z=Math.sin(a)*RZ+.15;it.o.position.set(Math.cos(a)*RX,it.y+Math.sin(t*1.3+it.a)*.08-(z-.15)*.38,z);
    it.o.lookAt(camW);
    const f=(Math.sin(a)+1)/2;it.o.scale.setScalar(it.s*(1-.3*f)*(it.o===lapW?.62:it.o===ph?.8:1));if(it.o.material)it.o.material.opacity=.5+.5*f});
