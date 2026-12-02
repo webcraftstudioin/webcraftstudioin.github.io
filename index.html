@@ -64,8 +64,9 @@ p{margin:0}
 .ldr svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ld .f{position:relative;width:112px;height:108px}
 .ld .f img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.ld .f img:first-child{filter:brightness(0) invert(.14)}
-.ld .f img:last-child{clip-path:inset(var(--cut,100%) 0 0 0)}
+.ld .f img.sil{filter:brightness(0) invert(.14)}
+.ld .f img.col,.ld .f img.bl{clip-path:inset(var(--cut,100%) 0 0 0)}
+.ld .f img.bl{opacity:0}.ld .f.blink img.bl{opacity:1}.ld .f.blink img.col{opacity:0}
 .ld b{font:800 20px "Plus Jakarta Sans";letter-spacing:.02em;color:var(--tx)}
 .ldw{display:flex;gap:10px;align-items:center;margin-top:-14px;font:600 13px Inter;color:#6f625a}
 .ldw span{transition:color .35s}.ldw span.on{color:var(--ac2)}.ldw i{width:4px;height:4px;border-radius:50%;background:#ffffff26}
@@ -509,7 +510,7 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="loader" id="loader" aria-hidden="true"><div class="ld"><div class="ldr"><div class="wave"></div><div class="wave"></div><div class="wave"></div><svg viewBox="0 0 240 240"><defs><linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa24d"/><stop offset="1" stop-color="#ff7a00"/></linearGradient></defs><circle cx="120" cy="120" r="92" fill="none" stroke="#ffffff14" stroke-width="6"/><circle id="ldarc" cx="120" cy="120" r="92" fill="none" stroke="url(#ldg)" stroke-width="6" stroke-linecap="round" transform="rotate(-90 120 120)" stroke-dasharray="578.05" stroke-dashoffset="578.05"/><circle id="ldhead" cx="120" cy="28" r="7" fill="#fff" stroke="#ff7a00" stroke-width="4"/></svg><div class="f"><img data-a="fox" alt=""><img data-a="fox" alt=""></div></div><b id="ldp">0%</b><div class="ldw" id="ldw"><span>Plan</span><i></i><span>Design</span><i></i><span>Develop</span></div></div></div>
+<div class="loader" id="loader" aria-hidden="true"><div class="ld"><div class="ldr"><div class="wave"></div><div class="wave"></div><div class="wave"></div><svg viewBox="0 0 240 240"><defs><linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa24d"/><stop offset="1" stop-color="#ff7a00"/></linearGradient></defs><circle cx="120" cy="120" r="92" fill="none" stroke="#ffffff14" stroke-width="6"/><circle id="ldarc" cx="120" cy="120" r="92" fill="none" stroke="url(#ldg)" stroke-width="6" stroke-linecap="round" transform="rotate(90 120 120)" stroke-dasharray="578.05" stroke-dashoffset="578.05"/><circle id="ldhead" cx="120" cy="212" r="7" fill="#fff" stroke="#ff7a00" stroke-width="4"/></svg><div class="f" id="ldfox"><img class="sil" data-a="fox" alt=""><img class="col" data-a="fox" alt=""><img class="bl" data-a="fox_blink" alt=""></div></div><b id="ldp">0%</b><div class="ldw" id="ldw"><span>Plan</span><i></i><span>Design</span><i></i><span>Develop</span></div></div></div>
 
 <header class="nav" id="nav">
  <a class="logo" href="#top"><img data-a="fox" alt="">SHASHANKABCBUILDS</a>
@@ -663,7 +664,7 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
 
 <script>
 {
-const A={"fox": "assets/fox.webp", "fx_body": "assets/fx_body.webp", "fx_head": "assets/fx_head.webp", "fx_headc": "assets/fx_headc.webp", "fx_tail": "assets/fx_tail.webp", "iv_akshaya": "assets/iv_akshaya.webp", "iv_harsha": "assets/iv_harsha.webp", "iv_kuberenv": "assets/iv_kuberenv.webp", "iv_rachana": "assets/iv_rachana.webp", "iv_usha": "assets/iv_usha.webp", "iv_venk": "assets/iv_venk.webp", "iv_vishwa": "assets/iv_vishwa.webp", "liquor": "assets/liquor.webp", "profile": "assets/profile.webp", "sanr": "assets/sanr.webp", "studio": "assets/studio.webp"};
+const A={"fox": "assets/fox.webp", "fox_blink": "assets/fox_blink.webp", "fx_body": "assets/fx_body.webp", "fx_head": "assets/fx_head.webp", "fx_headc": "assets/fx_headc.webp", "fx_tail": "assets/fx_tail.webp", "iv_akshaya": "assets/iv_akshaya.webp", "iv_harsha": "assets/iv_harsha.webp", "iv_kuberenv": "assets/iv_kuberenv.webp", "iv_rachana": "assets/iv_rachana.webp", "iv_usha": "assets/iv_usha.webp", "iv_venk": "assets/iv_venk.webp", "iv_vishwa": "assets/iv_vishwa.webp", "liquor": "assets/liquor.webp", "profile": "assets/profile.webp", "sanr": "assets/sanr.webp", "studio": "assets/studio.webp"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -795,12 +796,16 @@ const upd=()=>{const name=fn.value.trim(),svc=fs.value,det=fd.value.trim();
 $('#form').addEventListener('submit',e=>e.preventDefault());
 
 // ---------- loader ----------
-const loader=$('#loader'),ldp=$('#ldp'),ldf=$('.ld .f img:last-child');let prog=0,target=60;
+const loader=$('#loader'),ldp=$('#ldp'),ldf=$('#ldfox');let prog=0,target=60;
 const ldarc=$('#ldarc'),ldhead=$('#ldhead'),ldws=[...$('#ldw').querySelectorAll('span')];
 const setP=v=>{prog=v;ldp.textContent=Math.round(v)+'%';ldf.style.setProperty('--cut',(100-v)+'%');ldarc.style.strokeDashoffset=(578.05*(1-v/100)).toFixed(1);
- const a=(v/100*360-90)*Math.PI/180;ldhead.setAttribute('cx',(120+92*Math.cos(a)).toFixed(1));ldhead.setAttribute('cy',(120+92*Math.sin(a)).toFixed(1));
- ldws.forEach((w,k)=>w.classList.toggle('on',v>=k*33.3+1))};
-const tick=()=>{if(prog<target){setP(Math.min(target,prog+1.5));}if(prog>=100){setTimeout(()=>loader.classList.add('done'),350);return}requestAnimationFrame(tick)};
+ const deg=(v/100*360+90)%360,a=deg*Math.PI/180;ldhead.setAttribute('cx',(120+92*Math.cos(a)).toFixed(1));ldhead.setAttribute('cy',(120+92*Math.sin(a)).toFixed(1));
+ ldws.forEach((w,k)=>w.classList.toggle('on',v>=k*33.3+1));
+ // blink when the ring's dot sweeps past the eyes (eyes sit up and to the right of centre, about 328deg)
+ const near=Math.abs(((deg-EYE+540)%360)-180)<22;if(near&&!ldNear)ldBlink(2);ldNear=near;if(v>=100&&!ldEnd){ldEnd=true;ldBlink(1)}};
+const EYE=(Math.atan2((315/792-.5)*108,(539/820-.5)*112)*180/Math.PI+360)%360;let ldNear=false,ldEnd=false;
+function ldBlink(n){if(reduce)return;const f=$('#ldfox');let k=0;const one=()=>{f.classList.add('blink');setTimeout(()=>{f.classList.remove('blink');if(++k<n)setTimeout(one,140)},130)};one()}
+const tick=()=>{if(prog<target){setP(Math.min(target,prog+1.5));}if(prog>=100){setTimeout(()=>loader.classList.add('done'),650);return}requestAnimationFrame(tick)};
 if(reduce){loader.classList.add('done')}else{tick()}
 const finish=()=>{target=100};
 setTimeout(finish,2600);
