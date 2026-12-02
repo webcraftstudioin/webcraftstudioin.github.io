@@ -462,7 +462,7 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
 .me-link{color:var(--ac2);font-weight:700;text-decoration:none;border-bottom:1px solid #ff7a0066;padding-bottom:1px}.me-link:hover{color:var(--tx);border-color:var(--tx)}
 
 /* pinned process: one step at a time */
-.proc{position:relative;height:calc(var(--n)*65vh + 100vh)}
+.proc{position:relative;height:calc(var(--n)*32vh + 100vh)}
 .snaps{position:absolute;inset:0;pointer-events:none}
 .snaps i{position:absolute;left:0;width:1px;height:1px}
 .proc-pin{position:sticky;top:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);gap:28px;padding:96px max(5vw,18px) 36px;max-width:1200px;margin:auto}
@@ -483,13 +483,13 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
 .pof{font:700 13px Inter;color:var(--ac2)}
 .pcard h3{font-size:clamp(30px,3.6vw,46px)}
 .pcard p{color:var(--mu);font-size:17px;max-width:30em}
-.pcard .swap{animation:pin .55s cubic-bezier(.2,.8,.2,1)}
+.pcard .swap{animation:pin .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes pin{from{opacity:0;transform:translateY(18px)}}
 .pdots{display:flex;gap:6px;margin-top:10px}
-.pdots i{width:22px;height:4px;border-radius:4px;background:var(--line2);transition:background .4s,width .4s}
+.pdots i{width:22px;height:4px;border-radius:4px;background:var(--line2);transition:background .2s,width .2s}
 .pdots i.on{width:40px;background:linear-gradient(90deg,var(--ac),var(--ac2))}.pdots i.done{background:#ff7a0077}
 @media(max-width:860px){
- .proc{height:calc(var(--n)*60vh + 100vh)}
+ .proc{height:calc(var(--n)*30vh + 100vh)}
  .proc-pin{padding:78px 16px 20px;gap:16px;align-content:center;grid-template-rows:auto auto}
  .proc-head h2{font-size:clamp(28px,8vw,40px)}
  .proc-hint{font-size:13px}
@@ -612,7 +612,7 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
 <section class="proc" id="process" style="--n:6">
  <div class="snaps" aria-hidden="true"></div>
  <div class="proc-pin">
-  <div class="proc-head"><span class="kick">How I work</span><h2>From idea to <em>launch</em></h2><p class="proc-hint">Scroll slowly — each step lights up in turn.</p></div>
+  <div class="proc-head"><span class="kick">How I work</span><h2>From idea to <em>launch</em></h2><p class="proc-hint">Each step lights up as you scroll.</p></div>
   <div class="proc-body">
    <div class="tl" id="tl"><div class="fill"></div></div>
    <div class="pcard glassp" id="pcard" aria-live="polite"><span class="pbig" id="pbig">01</span><span class="pof" id="pof">Step 1 of 6</span><h3 id="pt">Discover</h3><p id="pd"></p><div class="pdots" id="pdots"></div></div>
@@ -742,14 +742,14 @@ const tl=$('#tl'),stps=[...tl.querySelectorAll('.stp')],proc=$('#process');
 // pinned process: the shown step moves one step at a time, so a fast scroll can't skip any
 const snaps=$('.snaps');snaps.innerHTML=STEPS.map(()=>'<i></i>').join('');const snapEls=[...snaps.children];
 const placeSnaps=()=>{const span=proc.offsetHeight-innerHeight;snapEls.forEach((e,k)=>e.style.top=(span*(k+.5)/STEPS.length)+'px')};placeSnaps();addEventListener('resize',placeSnaps);
-if(matchMedia('(pointer:coarse)').matches)document.documentElement.classList.add('snap');
+
 $('#pdots').innerHTML=STEPS.map(()=>'<i></i>').join('');const pdots=[...$('#pdots').children];
 let pTarget=0,pShown=-1,pTimer=null;
 function renderStep(k){pShown=k;const st=STEPS[k];$('#pbig').textContent='0'+(k+1);$('#pof').textContent=`Step ${k+1} of ${STEPS.length}`;$('#pt').textContent=st[0];$('#pd').textContent=st[1];
  const c=$('#pcard');[$('#pt'),$('#pd'),$('#pof')].forEach(e=>{e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')});
  stps.forEach((s2,j)=>{s2.classList.toggle('act',j===k);s2.classList.toggle('done',j<k)});pdots.forEach((d,j)=>{d.classList.toggle('on',j===k);d.classList.toggle('done',j<k)});
  tl.style.setProperty('--h',(k/(STEPS.length-1)*100).toFixed(1)+'%')}
-function stepToward(){if(pShown===pTarget){pTimer=null;return}renderStep(pShown+(pTarget>pShown?1:-1));pTimer=setTimeout(stepToward,reduce?0:520)}
+function stepToward(){if(pShown===pTarget){pTimer=null;return}renderStep(pShown+(pTarget>pShown?1:-1));pTimer=setTimeout(stepToward,reduce?0:170)}
 function procScroll(){const r=proc.getBoundingClientRect(),span=proc.offsetHeight-innerHeight;const pr=Math.min(.9999,Math.max(0,-r.top/span));
  tl.classList.toggle('live',!reduce&&r.top<innerHeight*.5&&r.bottom>innerHeight*.5);
  pTarget=Math.floor(pr*STEPS.length);if(pShown<0){renderStep(pTarget);return}if(!pTimer)stepToward()}
