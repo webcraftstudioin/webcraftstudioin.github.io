@@ -327,8 +327,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;
 .ivs::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 40% at 70% 50%,#ff7a0024,#0000);pointer-events:none}
 .ivs-copy{display:grid;gap:18px;align-content:center;position:relative;z-index:2}
 .ivs-copy h2{font-size:clamp(30px,4vw,52px)}
-.ivs-txt{position:relative;min-height:170px}
-.ivs-it{position:absolute;inset:0;display:grid;gap:8px;align-content:start;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ivs-txt{position:relative;display:grid}
+.ivs-it{grid-area:1/1;position:relative;display:grid;gap:8px;align-content:start;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .ivs-it.on{opacity:1;transform:none;pointer-events:auto}
 .ivs-it .cat{justify-self:start}
 .ivs-it h3{font-size:clamp(22px,2.6vw,30px)}
@@ -452,12 +452,13 @@ a.bphone{display:block;text-decoration:none;color:inherit;cursor:pointer}
  .ivs-stage{flex:none;height:auto;width:100%}
  .bphone{height:clamp(230px,calc(100dvh - 470px),420px)}
  .ivs-how,.ivs-it p{display:none}
- .ivs-txt{min-height:92px}
+ .ivs-txt{min-height:0}
  .ivs-next{justify-self:center;font-size:13px;min-height:40px}
  .ivs-copy{gap:8px}
 }
 @media(max-width:860px) and (max-height:700px){.bphone{height:clamp(150px,calc(100dvh - 420px),360px)}.ivs-tabs button{min-height:34px}.ivs-pin{gap:8px;padding-bottom:10px}.tapme{display:none}}
-@media(min-width:861px){.ivs-copy{gap:14px}.ivs-copy h2{font-size:clamp(28px,3.3vw,46px)}.ivs-txt{min-height:118px}.ivs-how{font-size:14px;padding:10px 12px}.ivs .ivcta{margin-top:0}}
+@media(min-width:861px){.ivs-copy{gap:14px}.ivs-copy h2{font-size:clamp(28px,3.3vw,46px)}.ivs-txt{min-height:0}.ivs-how{font-size:14px;padding:10px 12px}.ivs .ivcta{margin-top:0}}
+@media(min-width:861px) and (max-height:860px){.ivs-pin{padding-top:72px;padding-bottom:20px}.ivs-copy{gap:10px}.ivs-copy h2{font-size:clamp(26px,2.9vw,38px)}.ivs-how{display:none}.ivs-tabs button{min-height:36px}.bphone{height:min(70svh,600px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
